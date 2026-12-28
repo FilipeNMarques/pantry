@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Signing in</title>
+    <script type="module">
+      import { finishSignIn } from '/aiconnect-sdk/callback.js';
+
+      // `none` with an answer in the address means the sign in started somewhere else: in the app's web view, which
+      // sent the provider's page to the system's sign in sheet. The app's scheme hands the answer back to the app.
+      const answer = new URLSearchParams(location.search);
+      if (finishSignIn() === 'none' && (answer.has('code') || answer.has('error'))) {
+        location.replace(`aiconnecthost://signed-in${location.search}`);
+      }
+    </script>
+    <style>
+      /* The page shows for a moment in the app's web view, on the app's paper. */
+      :root {
+        color-scheme: light dark;
+        background: light-dark(#fffdf8, #1d1614);
+      }
+    </style>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pantry-casa-oliva",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // One address and nothing else: no route, no domain, no preview.
+  "workers_dev": true,
+  "preview_urls": false,
+  // The exact files of package-lock.json, at the addresses that server.ts gives them.
+  "build": {
+    "command": "rm -rf .assets && mkdir -p .assets && cp -R node_modules/@tensorpass/aiconnect-elements/dist .assets/elements && cp -R node_modules/@tensorpass/aiconnect/dist .assets/aiconnect-sdk"
+  },
+  "assets": { "directory": ".assets" },
+  "durable_objects": { "bindings": [{ "name": "RESTAURANT", "class_name": "Restaurant" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Restaurant"] }]
+}

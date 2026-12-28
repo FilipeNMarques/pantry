@@ -1,0 +1,8 @@
+node_modules/
+xcuserdata/
+DerivedData/
+.DS_Store
+.env
+.wrangler/
+.assets/
+.dev.vars

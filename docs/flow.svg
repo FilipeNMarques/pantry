@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 870" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-labelledby="title"><title id="title">How a question leaves Pantry, reaches your own AI, and comes back as an order</title><defs><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E6B45"/></marker><marker id="i" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2A1A16"/></marker><marker id="q" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#75635C"/></marker><marker id="t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C3301E"/></marker></defs>
+<rect x="1" y="1" width="1198" height="868" rx="28" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<rect x="40" y="40" width="320" height="500" rx="24" fill="#F8EDE0"/>
+<path d="M40 64a24 24 0 0 1 24-24h272a24 24 0 0 1 24 24v52h-320z" fill="#C3301E"/>
+<text x="64" y="74" font-size="24" font-weight="700" fill="#FFFDF8" text-anchor="start">Pantry</text>
+<text x="64" y="101" font-size="17" font-weight="400" fill="#FFFDF8" text-anchor="start">The app, on iPhone and Mac</text>
+<rect x="440" y="40" width="320" height="500" rx="24" fill="#F8EDE0"/>
+<path d="M440 64a24 24 0 0 1 24-24h272a24 24 0 0 1 24 24v52h-320z" fill="#2A1A16"/>
+<text x="464" y="74" font-size="24" font-weight="700" fill="#FFFDF8" text-anchor="start">Your browser</text>
+<text x="464" y="101" font-size="17" font-weight="400" fill="#FFFDF8" text-anchor="start">Safari on iPhone, Chrome on Mac</text>
+<rect x="840" y="40" width="320" height="500" rx="24" fill="#F8EDE0"/>
+<path d="M840 64a24 24 0 0 1 24-24h272a24 24 0 0 1 24 24v52h-320z" fill="#1E6B45"/>
+<text x="864" y="74" font-size="24" font-weight="700" fill="#FFFDF8" text-anchor="start">Pantry&#x27;s site</text>
+<text x="864" y="101" font-size="17" font-weight="400" fill="#FFFDF8" text-anchor="start">Cloudflare Workers, TypeScript</text>
+<rect x="56" y="134" width="288" height="128" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="74" y="166" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">Ask My Own AI</text>
+<text x="74" y="193" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">An Assistant protocol, so</text>
+<text x="74" y="218" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">another AI can take its place</text>
+<rect x="56" y="278" width="288" height="114" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="74" y="310" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">The same chat, inside</text>
+<text x="74" y="337" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">SwiftUI WebView, with sign in</text>
+<text x="74" y="362" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">through the system’s sheet</text>
+<rect x="56" y="408" width="288" height="114" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="74" y="440" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">The week</text>
+<text x="74" y="467" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">SwiftUI and Observation. Waits</text>
+<text x="74" y="492" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">for the next change</text>
+<rect x="456" y="134" width="288" height="128" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="474" y="166" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">The chat</text>
+<text x="474" y="193" font-size="16" font-weight="400" fill="#1E6B45" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">&lt;aiconnect-chat&gt;</text>
+<text x="474" y="218" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">AI Connect, open source</text>
+<rect x="456" y="302" width="288" height="92" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="474" y="334" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">AI Wallet</text>
+<text x="474" y="361" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">TensorPass’s extension</text>
+<rect x="456" y="438" width="288" height="84" rx="14" fill="#FFD569"/>
+<text x="600" y="472" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="middle">Your AI account</text>
+<text x="600" y="499" font-size="16.5" font-weight="400" fill="#2A1A16" text-anchor="middle">Grok, ChatGPT, Claude, Gemini</text>
+<rect x="856" y="134" width="288" height="146" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="874" y="166" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">MCP server</text>
+<text x="874" y="193" font-size="16" font-weight="400" fill="#1E6B45" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">read_stock</text>
+<text x="874" y="218" font-size="16" font-weight="400" fill="#1E6B45" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">forecast_day</text>
+<text x="874" y="243" font-size="16" font-weight="400" fill="#1E6B45" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">order_ingredients</text>
+<rect x="856" y="320" width="288" height="202" rx="14" fill="#FFFDF8" stroke="#E8D8C6" stroke-width="1.5"/>
+<text x="874" y="352" font-size="19" font-weight="700" fill="#2A1A16" text-anchor="start">The kitchen</text>
+<text x="874" y="379" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">A Durable Object holds the</text>
+<text x="874" y="404" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">bookings, stock and orders.</text>
+<text x="874" y="429" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">Each order is a total, so a</text>
+<text x="874" y="454" font-size="16.5" font-weight="400" fill="#75635C" text-anchor="start">repeat changes nothing.</text>
+<path d="M344 172H444" fill="none" stroke="#2A1A16" stroke-width="3" stroke-linejoin="round" marker-end="url(#i)"/>
+<circle cx="396" cy="172" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="396" y="178.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">1</text>
+<path d="M456 226H356" fill="none" stroke="#C3301E" stroke-width="3" stroke-linejoin="round" marker-end="url(#t)"/>
+<circle cx="404" cy="226" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="404" y="232.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">5</text>
+<path d="M600 268V296" fill="none" stroke="#2A1A16" stroke-width="3" stroke-linejoin="round" marker-end="url(#i)" marker-start="url(#i)"/>
+<path d="M600 398V432" fill="none" stroke="#2A1A16" stroke-width="3" stroke-linejoin="round" marker-end="url(#i)" marker-start="url(#i)"/>
+<circle cx="640" cy="282" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="640" y="288.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">2</text>
+<path d="M744 196H844" fill="none" stroke="#1E6B45" stroke-width="3" stroke-linejoin="round" marker-end="url(#b)"/>
+<circle cx="796" cy="196" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="796" y="202.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">3</text>
+<path d="M1000 280V312" fill="none" stroke="#1E6B45" stroke-width="3" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M920 540V588H200V552" fill="none" stroke="#1E6B45" stroke-width="3" stroke-linejoin="round" marker-end="url(#b)"/>
+<rect x="446" y="570" width="308" height="36" rx="18" fill="#FFFDF8"/>
+<circle cx="470" cy="588" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="470" y="594.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">4</text>
+<text x="496" y="594" font-size="18" font-weight="700" fill="#1E6B45" text-anchor="start">The new week, right away</text>
+<path d="M120 540V640H1080V552" fill="none" stroke="#75635C" stroke-width="3" stroke-linejoin="round" stroke-dasharray="3 8" stroke-linecap="round" marker-end="url(#q)"/>
+<rect x="388" y="622" width="424" height="36" rx="18" fill="#FFFDF8"/>
+<text x="600" y="646" font-size="18" font-weight="400" fill="#75635C" text-anchor="middle">Or ask in the app: same chat, same tools</text>
+<path d="M40 690H1160" stroke="#E8D8C6" stroke-width="1.5"/>
+<circle cx="57" cy="734" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="57" y="740.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">1</text>
+<text x="84" y="741" font-size="20" font-weight="700" fill="#2A1A16" text-anchor="start">You tap</text>
+<text x="40" y="784" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">Ask My Own AI opens</text>
+<text x="40" y="810" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">the browser with the</text>
+<text x="40" y="836" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">question ready.</text>
+<circle cx="285" cy="734" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="285" y="740.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">2</text>
+<text x="312" y="741" font-size="20" font-weight="700" fill="#2A1A16" text-anchor="start">Your AI works</text>
+<text x="268" y="784" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">AI Wallet answers with</text>
+<text x="268" y="810" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">your account. Pantry</text>
+<text x="268" y="836" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">never sees its keys.</text>
+<circle cx="513" cy="734" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="513" y="740.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">3</text>
+<text x="540" y="741" font-size="20" font-weight="700" fill="#2A1A16" text-anchor="start">You approve</text>
+<text x="496" y="784" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">Only then does the</text>
+<text x="496" y="810" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">order reach the site.</text>
+<text x="496" y="836" font-size="18" font-weight="400" fill="#75635C" text-anchor="start"></text>
+<circle cx="741" cy="734" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="741" y="740.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">4</text>
+<text x="768" y="741" font-size="20" font-weight="700" fill="#2A1A16" text-anchor="start">The app hears</text>
+<text x="724" y="784" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">Its waiting request is</text>
+<text x="724" y="810" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">answered with the</text>
+<text x="724" y="836" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">new week.</text>
+<circle cx="969" cy="734" r="17" fill="#FFD569" stroke="#FFFDF8" stroke-width="4"/>
+<text x="969" y="740.5" font-size="18" font-weight="700" fill="#2A1A16" text-anchor="middle">5</text>
+<text x="996" y="741" font-size="20" font-weight="700" fill="#2A1A16" text-anchor="start">You are back</text>
+<text x="952" y="784" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">The link carries no</text>
+<text x="952" y="810" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">data. Friday is</text>
+<text x="952" y="836" font-size="18" font-weight="400" fill="#75635C" text-anchor="start">already green.</text>
+</svg>

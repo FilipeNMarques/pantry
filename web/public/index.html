@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover hands the home indicator to the page, which pads for it below. With resizes-content the chat
+      shrinks as the keyboard opens, so its title and its field both stay in view. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Pantry assistant</title>
+    <script src="/elements/aiconnect-elements.js" data-site-key="{{siteKey}}"
+      data-sign-in-callback="/aiconnect/callback" onerror="document.documentElement.dataset.late = ''" defer></script>
+    <!-- Apart from the script below, which waits for AI Connect's. -->
+    <script>setTimeout(() => { document.documentElement.dataset.late = ''; }, 8000);</script>
+    <style>
+      /* The colours of the app around this page (Palette.swift). */
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#fffdf8, #1d1614);
+        --ink: light-dark(#2a1a16, #f7eee6);
+        --quiet: light-dark(#75625b, #b9a69c);
+        --line: light-dark(#ecdfd3, #3d302b);
+        --tomato: light-dark(#c4321f, #ff8a73);
+        --aic-font: system-ui, sans-serif;
+        --aic-ink: var(--ink);
+        --aic-muted: var(--quiet);
+        --aic-surface: var(--paper);
+        --aic-ground: var(--paper);
+        --aic-border: var(--line);
+        --aic-accent: var(--tomato);
+        --aic-accent-ink: light-dark(#fff, #1d1614);
+        --aic-focus: var(--tomato);
+        --aic-inline-height: calc(100dvh + 2px);
+        --aic-radius: 0px;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      /* The chat fills the sheet, so its own frame falls outside. */
+      aiconnect-chat {
+        width: calc(100% + 2px);
+        margin: -1px;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      /* Until AI Connect's script arrives, its footer would show alone at the top. */
+      aiconnect-chat:not(:defined) {
+        visibility: hidden;
+      }
+
+      #back {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-sizing: border-box;
+        height: 64px;
+        padding: 0 16px;
+        color: var(--ink);
+        font: 15px system-ui, sans-serif;
+      }
+
+      #back[hidden] {
+        display: none;
+      }
+
+      #back a,
+      #missing button {
+        flex: none;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--tomato);
+        color: var(--aic-accent-ink);
+        font: 600 15px system-ui, sans-serif;
+        text-decoration: none;
+      }
+
+      /* Shows once AI Connect's script failed or is late, and leaves by itself if the script still arrives. */
+      #missing {
+        display: none;
+        position: fixed;
+        inset: 0;
+        place-content: center;
+        justify-items: center;
+        gap: 16px;
+        padding: 24px;
+        color: var(--ink);
+        font: 17px/1.4 system-ui, sans-serif;
+        text-align: center;
+      }
+
+      [data-late] body:has(aiconnect-chat:not(:defined)) #missing {
+        display: grid;
+      }
+
+      #missing p {
+        max-width: 20em;
+        margin: 0;
+      }
+
+      #missing a {
+        padding: 10px;
+        color: var(--tomato);
+      }
+
+      #back:not([hidden]) + aiconnect-chat {
+        --aic-inline-height: calc(100dvh + 2px - 64px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="back" role="status" hidden>
+      <span></span>
+      <a href="dev.filipemarques.pantry://back">Back to Pantry</a>
+    </div>
+    <div id="missing" role="alert">
+      <p>The assistant could not load. Check your connection and try again.</p>
+      <button type="button" onclick="location.reload()">Try Again</button>
+      <a href="dev.filipemarques.pantry://back">Back to Pantry</a>
+    </div>
+    <script>
+      // The way back is for a browser Pantry opened, not for the chat inside the app.
+      if (window.webkit?.messageHandlers?.account || !new URLSearchParams(location.search).has('visitor')) {
+        document.querySelector('#missing a').remove();
+      }
+    </script>
+    <aiconnect-chat variant="inline" mcp="/api/mcp" approval="ask" heading="Pantry assistant" credit
+      intro="What does the kitchen need?"
+      placeholder="Ask about your stock"
+      system="You help the manager of a restaurant keep the kitchen stocked. The description of order_ingredients lists what runs out by each day right now: answer from it at once. When something runs out, say what and by how much in one or two short sentences and, in the same reply, call order_ingredients with that day's `order` as it is: the manager approves it on a card, so do not ask for permission in text. Call forecast_day only after an order in this chat, or when that list is not enough. After the order is sent, say so in one sentence. Answer in the manager's language."
+      suggestions='["What runs out on Friday? Prepare the order.", "Are we ready for Saturday?"]'
+      tool-labels='{"forecast_day": "Checking stock against bookings", "read_stock": "Reading the stock", "order_ingredients": "Send this order, in packs"}'>
+      <span slot="footer">Free answers may be used to train AI models.</span>
+    </aiconnect-chat>
+    <script type="module">
+      const chat = document.querySelector('aiconnect-chat');
+      await customElements.whenDefined('aiconnect-chat');
+      const style = (css) => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(css);
+        chat.shadowRoot.adoptedStyleSheets.push(sheet);
+      };
+      // An account that answers is named in the header, and then no free answer is left to speak of.
+      style(':has(.aic-account) slot[name=footer] { display: none }');
+
+      // Tells the app around the page which AI account answers, by name alone. AI Connect 0.1.27 has no event for it, so
+      // this reads the account's name where AI Connect keeps it. The credential stays in the page.
+      const app = window.webkit?.messageHandlers?.account;
+      let told;
+
+      function tell() {
+        const account = JSON.parse(localStorage.getItem('aiconnect:web-account'))?.account ?? null;
+        if (account !== told) {
+          told = account;
+          app.postMessage(account);
+        }
+      }
+
+      if (app) {
+        tell();
+        setInterval(tell, 1000);
+        // On a Mac the chat offers to install AI Wallet, which no web view reaches. AI Connect 0.1.27 has no setting that
+        // leaves the offer out, so this hides it inside the app. On an iPhone it opens TensorPass, so there it stays.
+        if (navigator.maxTouchPoints === 0) {
+          style('.aic-connect-card :is(.aic-note:has(a), .aic-web-separator), .aic-invite-own a { display: none }');
+        }
+      } else if (new URLSearchParams(location.search).has('visitor')) {
+        // On an iPhone AI Connect puts the question of the address in its box. AI Connect 0.1.27 leaves it on a computer,
+        // so there it becomes the suggestion. Anyone can write such an address, so only Pantry's own questions count.
+        const question = /^#aiconnect-draft=([\w%.]+)$/.exec(location.hash)?.[1].replaceAll('%20', ' ').replaceAll('%3F', '?');
+        const own = /^(What runs out on \w+day\? Prepare the order\.|Are we ready for \w+day\?)$/;
+        if (navigator.maxTouchPoints === 0 && own.test(question)) {
+          chat.setAttribute('suggestions', JSON.stringify([question]));
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+        // Safari brings a second question to the tab of the first one, where only the fragment changes and nothing loads.
+        // The tab keeps its conversation through a reload.
+        window.addEventListener('hashchange', () => location.reload());
+        // Only Pantry names its visitor in the address, so this page is a browser it handed the chat to. As soon as an
+        // order lands, or else once an answer ended, well or not, there is a way back. It carries nothing: Pantry follows
+        // the order itself.
+        const ordered = async () => {
+          const { tickets } = await (await fetch('/api/week')).json();
+          return tickets.reduce((sum, { total }) => sum + total, 0);
+        };
+        const before = await ordered();
+        const back = document.querySelector('#back');
+        let isSilent = false;
+        const look = async () => {
+          const sent = await ordered() > before;
+          const ended = chat.shadowRoot.querySelector('.aic-log[aria-busy=false] .aic-turn');
+          back.querySelector('span').textContent = sent ? 'Order sent. Your stock is up to date.'
+            : isSilent ? "AI Wallet is not answering. Open it in the page menu." : 'No order was sent.';
+          back.hidden = !sent && !ended && !isSilent;
+        };
+        new MutationObserver(look).observe(chat.shadowRoot, { subtree: true, attributeFilter: ['aria-busy'] });
+        new PerformanceObserver((list) => {
+          if (list.getEntries().some(({ name }) => name.endsWith('/api/mcp'))) {
+            look();
+          }
+        }).observe({ type: 'resource' });
+
+        // Safari ends an extension that hears nothing for a while, also one that waits for the model, and on an iPhone it
+        // may not wake up until someone opens it. So while an answer runs, this asks AI Wallet for its status, the same
+        // call AI Connect makes as a page loads. It changes nothing in the wallet.
+        let asked = 0;
+        let answered = 0;
+        const ask = async () => {
+          const wallet = window.aiwallet;
+          if (document.hidden || !wallet || (wallet.host ?? 'extension') !== 'extension') {
+            return;
+          }
+          asked += 1;
+          const late = setTimeout(() => {
+            isSilent = true;
+            look();
+          }, 4000);
+          try {
+            await wallet.request('status');
+          } catch {
+            // A refusal is an answer too.
+          }
+          clearTimeout(late);
+          answered += 1;
+          console.info(`AI Wallet: asked ${asked} times, answered ${answered}`);
+          if (isSilent) {
+            isSilent = false;
+            look();
+          }
+        };
+        if (navigator.maxTouchPoints > 0) {
+          ask();
+          setInterval(() => {
+            if (isSilent || chat.shadowRoot.querySelector('.aic-log[aria-busy=true]')) {
+              ask();
+            }
+          }, 5000);
+        }
+      }
+    </script>
+  </body>
+</html>
