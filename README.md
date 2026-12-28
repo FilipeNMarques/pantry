@@ -18,8 +18,6 @@ costs Pantry's maker **$0**.
   <a href="https://filipenmarques.github.io/pantry/pantry.mp4"><img src="docs/pantry.gif" width="320" alt="On an iPhone, Friday is three ingredients short. The question opens in Safari, AI Wallet is unlocked, Grok asks to approve one order, and back in Pantry the tickets print and Friday is covered"></a>
 </p>
 
-<p align="center"><b><a href="https://filipenmarques.github.io/pantry/pantry.mp4">Watch the video</a></b>, 54 seconds, with Saturday's order too. The picture above is sped up.</p>
-
 ![Four screens on an iPhone. Saturday is short of four ingredients. The chat opens in Safari with the question ready. Grok asks to approve one order. Back in Pantry, Saturday is covered, and a notice says the order was placed with your own AI](docs/iphone.png)
 
 A real iPhone, with a real Grok account answering through AI Wallet. The restaurant is made up, and no supplier receives its
