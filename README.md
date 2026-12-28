@@ -8,6 +8,8 @@ A native app for iPhone and Mac. Its assistant checks the stock against the book
 tap. It runs on the AI account you already have, through [AI Connect](https://github.com/tensorpass/aiconnect), so an answer
 costs Pantry's maker **$0**.
 
+**[Read the documentation](https://filipenmarques.github.io/pantry/documentation/pantry/)** · [See what is native](#native-piece-by-piece) · [Run it](#run-it)
+
 ![On a Mac, Friday is three ingredients short. On an iPhone, one approved order later, Friday is covered](docs/pantry.png)
 
 ## From short to covered
@@ -49,6 +51,13 @@ AI Connect is made for websites. Everything around it is native:
 | **Mac** | An inspector, a [menu bar item](ios/Pantry/Mac/MenuBarView.swift) and [menu commands with shortcuts](ios/Pantry/Mac/KitchenCommands.swift), in the App Sandbox |
 | **Tests** | [33 in Swift Testing](ios/PantryTests), with a stand-in for each service |
 
+## The documentation
+
+[![The architecture page: each protocol, what it hides, what the app uses and what the tests use](docs/documentation.png)](https://filipenmarques.github.io/pantry/documentation/pantry/)
+
+The app is documented in DocC, in Xcode and [on the web](https://filipenmarques.github.io/pantry/documentation/pantry/): the rules of the week, how a change reaches the screens, what
+the manager is told, and each strategy with its stand-in. Every push that changes the app builds it again.
+
 ## How it works
 
 ![Pantry opens the browser with the question. AI Wallet answers with your own AI account. Once you approve, the order reaches the site through an MCP tool, the app receives the new week, and a link brings you back](docs/flow.svg)
@@ -78,7 +87,7 @@ AI Connect is made for websites. Bringing it into a native app raised five quest
 
 | Folder | What it holds |
 | --- | --- |
-| `ios/` | The app, for iOS 26 and macOS 26. `PantryApp` chooses each service, and the complex files open with DocC |
+| `ios/` | The app, for iOS 26 and macOS 26. `PantryApp` chooses each service, and the complex files open with [DocC](https://filipenmarques.github.io/pantry/documentation/pantry/) |
 | `web/` | The chat's page, its three MCP tools and the stock the app draws |
 
 To swap the AI, add one type that conforms to `Assistant`. Everything about AI Connect is in `Services/AIConnect`, and

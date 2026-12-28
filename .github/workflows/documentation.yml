@@ -1,0 +1,50 @@
+name: Documentation
+
+# Builds the app's DocC pages, and publishes them on GitHub Pages once the repository is public.
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/documentation.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # Without the last flag, each view brings hundreds of pages from SwiftUI. It needs Xcode 26.4 or later.
+      - name: Build
+        run: |
+          xcodebuild docbuild -project ios/Pantry.xcodeproj -scheme Pantry \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            'OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -symbol-graph-skip-synthesized-members'
+          $(xcrun --find docc) process-archive transform-for-static-hosting \
+            build/Build/Products/Debug-iphoneos/Pantry.doccarchive \
+            --hosting-base-path "${{ github.event.repository.name }}" --output-path site
+      - name: Send the site's root to the app's page
+        run: echo '<!doctype html><title>Pantry</title><meta http-equiv="refresh" content="0; url=documentation/pantry/">' > site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}documentation/pantry/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
