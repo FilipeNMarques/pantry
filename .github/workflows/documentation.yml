@@ -4,7 +4,7 @@ name: Documentation
 on:
   push:
     branches: [main]
-    paths: ['ios/**', '.github/workflows/documentation.yml']
+    paths: ['ios/**', docs/pantry.mp4, '.github/workflows/documentation.yml']
   workflow_dispatch:
 
 permissions:
@@ -31,6 +31,8 @@ jobs:
             --hosting-base-path "${{ github.event.repository.name }}" --output-path site
       - name: Send the site's root to the app's page
         run: echo '<!doctype html><title>Pantry</title><meta http-equiv="refresh" content="0; url=documentation/pantry/">' > site/index.html
+      - name: Add the video of the README
+        run: cp docs/pantry.mp4 site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
