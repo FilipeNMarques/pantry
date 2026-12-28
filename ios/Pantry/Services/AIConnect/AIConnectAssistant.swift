@@ -118,6 +118,8 @@ extension AIConnectAssistant: Assistant {
 
 extension AIConnectAssistant: WKScriptMessageHandler {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        // The site's page alone speaks for the account, and not a frame inside it.
+        guard message.frameInfo.isMainFrame else { return }
         let account = (message.body as? String).flatMap(AIConnectAccount.init(rawValue:))
         if let account, let signIn {
             signIn.cancel()

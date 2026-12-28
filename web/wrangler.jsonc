@@ -13,5 +13,7 @@
   },
   "assets": { "directory": ".assets" },
   "durable_objects": { "bindings": [{ "name": "RESTAURANT", "class_name": "Restaurant" }] },
+  // For one address, in a minute. An open app asks about 3 times, and a question to the assistant about 10.
+  "ratelimits": [{ "name": "VISITS", "namespace_id": "7107", "simple": { "limit": 200, "period": 60 } }],
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Restaurant"] }]
 }

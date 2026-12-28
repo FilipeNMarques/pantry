@@ -14,6 +14,7 @@ const PAGES: Record<string, string> = { '/public/index.html': index, '/public/ca
 
 interface Env {
   RESTAURANT: DurableObjectNamespace<Restaurant>;
+  VISITS: RateLimit;
   TENSORPASS_SITE_KEY?: string;
 }
 
@@ -38,5 +39,9 @@ export class Restaurant extends DurableObject<Env> {
 }
 
 export default {
-  fetch: (request, env) => env.RESTAURANT.getByName('casa-oliva').fetch(request),
+  // The free plan counts requests and writes by the day, so one address alone may not use them up.
+  async fetch(request, env) {
+    const { success } = await env.VISITS.limit({ key: request.headers.get('cf-connecting-ip') ?? '' });
+    return success ? env.RESTAURANT.getByName('casa-oliva').fetch(request) : new Response('Too many requests', { status: 429 });
+  },
 } satisfies ExportedHandler<Env>;

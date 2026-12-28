@@ -23,4 +23,13 @@ npx wrangler secret put TENSORPASS_SITE_KEY
 The free plan's daily limits belong to the whole Cloudflare account. An open app asks about 3,500 times a day, so a few
 phones fit beside other sites. A link that spreads could use up the day for all of them.
 
+## What keeps it safe, and what a product would add
+
+| Risk | Here | In a product |
+| --- | --- | --- |
+| Another site's page calls the tools or frames the chat | Refused by the request's origin, and by `frame-ancestors` | The same |
+| One address floods the site | 200 requests a minute each, one message a request | A firewall rule, since a refused request still counts for the day |
+| Someone else opens the visitor's address | It opens the same made-up kitchen | A code that works once, and an account |
+| A call skips the approval card | The card is AI Connect's, in the page. The server takes any call with the visitor's cookie | The server checks who may order, and how much |
+
 Then set `SITE_URL` in Xcode to that address. `npx wrangler delete` takes the site down.

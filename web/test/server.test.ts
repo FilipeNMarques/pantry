@@ -5,6 +5,7 @@ import { after, before, test } from 'node:test';
 import { setTimeout } from 'node:timers/promises';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { Orders } from '../src/orders.ts';
 import { pantry } from '../src/server.ts';
 
 const server = pantry({ siteKey: 'tpk_test' });
@@ -122,6 +123,17 @@ test('an order stays with its visitor, and starting over clears it', async () =>
   assert.equal((await ana.week('DELETE')).tickets.length, 0);
 });
 
+test('starting over with nothing on order writes nothing', () => {
+  const saved: string[] = [];
+  const orders = new Orders([], (visitor) => saved.push(visitor));
+  orders.clear('ana');
+  assert.deepEqual(saved, []);
+  orders.set('ana', { Rice: 1 });
+  orders.clear('ana');
+  assert.deepEqual(saved, ['ana', 'ana']);
+  assert.deepEqual(orders.read('ana').order, {});
+});
+
 test('the page keeps the kitchen of the visitor its address names', async () => {
   const { cookie } = await visit();
   const cookieFor = async (query: string) => (await fetch(`${origin}/?${query}`)).headers.get('set-cookie')!.split(';')[0];
@@ -134,6 +146,23 @@ test('a page of another origin can neither call the tools nor start the week ove
   const headers = { cookie, origin: 'https://evil.example' };
   assert.equal((await fetch(`${origin}/api/mcp`, { method: 'POST', headers })).status, 403);
   assert.equal((await fetch(`${origin}/api/week`, { method: 'DELETE', headers })).status, 403);
+});
+
+test('the tools take one message a request, and no batch or long body', async () => {
+  const { cookie, week } = await visit();
+  const headers = { cookie, 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+  const order = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'order_ingredients', arguments: { Rice: 1 } } };
+  const status = async (body: string) => (await fetch(`${origin}/api/mcp`, { method: 'POST', headers, body })).status;
+  assert.equal(await status(JSON.stringify([order, order])), 400);
+  assert.equal(await status(JSON.stringify({ ...order, filler: 'x'.repeat(2_000_000) })), 400);
+  assert.equal(await status('{'), 400);
+  assert.deepEqual((await week()).tickets, []);
+  assert.equal(await status(JSON.stringify(order)), 200);
+  assert.equal((await week()).tickets.length, 1);
+});
+
+test('no other site may show the page in a frame', async () => {
+  assert.match((await fetch(origin)).headers.get('content-security-policy')!, /frame-ancestors 'none'/);
 });
 
 test('scripts are served from the packages and from nowhere else', async () => {

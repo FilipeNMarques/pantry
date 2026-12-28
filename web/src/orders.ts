@@ -5,7 +5,7 @@ import { EventEmitter, once } from 'node:events';
 import { NAMES } from './kitchen.ts';
 import type { Order } from './kitchen.ts';
 
-const MAX_VISITORS = 1000;
+const MAX_VISITORS = 10_000;
 const NOTHING = { order: {} as Order, version: 0 };
 
 export type Placed = { order: Order; version: number };
@@ -35,8 +35,11 @@ export class Orders {
     return this.write(visitor, { ...order, ...Object.fromEntries(grown) });
   }
 
+  // A visitor who never ordered takes no place, or enough of them would push out those who did.
   clear(visitor: string): void {
-    this.write(visitor, {});
+    if (this.orders.has(visitor)) {
+      this.write(visitor, {});
+    }
   }
 
   /** Waits until the visitor's order is no longer `version`, or until `signal` ends the wait. */

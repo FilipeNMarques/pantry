@@ -25,6 +25,15 @@ const SCRIPTS: Record<string, string> = {
 // Shorter than the 60 seconds after which the app and most proxies give up on an answer.
 const WAIT_MS = 25_000;
 
+// Far above what a call to a tool takes.
+const MAX_CALL = 16_384;
+
+// No other site may show the chat in a frame, where a click meant for that site could land on Approve.
+const HEADERS = {
+  'content-security-policy': "frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+  'x-content-type-options': 'nosniff',
+};
+
 /** Reads a file of this folder. On Cloudflare there is no disk, so worker.ts brings its own. */
 type Read = (path: string) => Promise<string | Buffer>;
 
@@ -37,7 +46,7 @@ interface Site {
 const fromDisk: Read = (path) => readFile(join(fileURLToPath(new URL('..', import.meta.url)), path));
 
 function send(response: ServerResponse, status: number, type: string, body: string | Buffer): void {
-  response.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'x-content-type-options': 'nosniff' });
+  response.writeHead(status, { ...HEADERS, 'content-type': `${type}; charset=utf-8` });
   response.end(body);
 }
 
@@ -90,6 +99,24 @@ function sameOrigin({ headers }: IncomingMessage): boolean {
   return !headers.origin || (URL.canParse(headers.origin) && new URL(headers.origin).host === headers.host);
 }
 
+// One message a request, as AI Connect sends them. A batch could hold a hundred orders, each a write to the storage.
+async function message(request: IncomingMessage): Promise<object | null> {
+  let text = '';
+  // Read to the end even when it is too long: leaving early breaks the connection, and the visitor's next request with it.
+  for await (const chunk of request.setEncoding('utf8')) {
+    text = text.length > MAX_CALL ? text : text + chunk;
+  }
+  if (text.length > MAX_CALL) {
+    return null;
+  }
+  try {
+    const value: unknown = JSON.parse(text);
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 // Stateless: one server and one transport per request.
 async function mcp(request: IncomingMessage, response: ServerResponse, orders: Orders): Promise<void> {
   const visitor = visitorOf(request);
@@ -97,11 +124,16 @@ async function mcp(request: IncomingMessage, response: ServerResponse, orders: O
     send(response, 403, 'text/plain', 'Open the page first');
     return;
   }
+  const call = request.method === 'POST' ? await message(request) : undefined;
+  if (call === null) {
+    send(response, 400, 'text/plain', 'Send one message');
+    return;
+  }
   const server = pantryServer(orders, visitor);
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   response.on('close', () => void server.close());
   await server.connect(transport);
-  await transport.handleRequest(request, response);
+  await transport.handleRequest(request, response, call);
 }
 
 /**
@@ -161,5 +193,5 @@ export function pantry({ siteKey = '', orders = new Orders(), read = fromDisk }:
 
 if (import.meta.main) {
   const port = Number(process.env.PORT ?? 7107);
-  pantry({ siteKey: process.env.TENSORPASS_SITE_KEY }).listen(port, () => console.log(`Pantry on http://localhost:${port}`));
+  pantry({ siteKey: process.env.TENSORPASS_SITE_KEY }).listen(port, 'localhost', () => console.log(`Pantry on http://localhost:${port}`));
 }
